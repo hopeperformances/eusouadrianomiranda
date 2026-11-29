@@ -15,3 +15,7 @@
 
 ## Pendente
 - Todas as 99 aulas, 15 mapas, ~205 arquivos de apoio: sem transcrição, áudio ou imagem conferidos.
+
+## Atualização 2 — escopo
+- Os 15 mapas mentais foram retirados do escopo por decisão do usuário. Seguem listados no manifesto como `fora de escopo`; o caderno de mapas não será produzido.
+- Escopo ativo: 99 aulas + pasta de apoio/criativos.
