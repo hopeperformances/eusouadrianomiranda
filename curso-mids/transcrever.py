@@ -14,8 +14,10 @@ if os.environ.get("HTTPS_PROXY") and not os.environ.get("http_proxy"):
     os.environ["http_proxy"] = os.environ["HTTPS_PROXY"]  # ffmpeg só lê http_proxy
 model = WhisperModel(os.environ.get("WHISPER_MODEL", "large-v3"), compute_type=os.environ.get("WHISPER_COMPUTE", "auto"))
 cache = {}
-for it in man:
-    if it["tipo"] != "video" or not lo <= it["linha"] <= hi:
+fila = [int(n) for n in os.environ["LINHAS"].split(",")] if os.environ.get("LINHAS") else None
+by = {i["linha"]: i for i in man}
+for it in ([by[n] for n in fila] if fila else man):
+    if it["tipo"] != "video" or not lo <= it["linha"] <= hi or it.get("escopo"):
         continue
     dest = out / f"aula-{it['linha']:03d}.json"
     if dest.exists():
